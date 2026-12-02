@@ -39,7 +39,7 @@ class MerkleTree:
 
         levels = [level0]
         cur = level0
-        for _ in range(0, len(cur), 2):
+        while len(cur) > 1:
             nxt = [sha256(cur[i] + cur[i+1]) for i in range(0, len(cur), 2)]
             levels.append(nxt)
             cur = nxt
